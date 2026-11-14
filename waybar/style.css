@@ -13,7 +13,7 @@
 
 window#waybar {
 	border: 0.5px darkgray solid;
-	background-color: rgba(0, 0, 0, 0.2);
+	background-color: rgba(0, 0, 0, 1);
 }
 
 

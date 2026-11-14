@@ -1,5 +1,4 @@
 -- general
-
 hl.config({
     general = {
         gaps_in = 0,
@@ -21,7 +20,7 @@ hl.config({
         shadow = {
             enabled = false,
             range = 2,
-            render_power = 5,
+            render_power = 4,
             color = "0x80000000",
         },
     },
