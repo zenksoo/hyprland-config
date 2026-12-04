@@ -1,5 +1,5 @@
  * {
-	color: #dddddd;
+	color: #ffffff;
 
 	font-family: "0xProto Nerd Font";
 	font-size: 14pt;
@@ -13,7 +13,7 @@
 
 window#waybar {
 	border: 0.5px darkgray solid;
-	background-color: rgba(0, 0, 0, 1);
+	background-color: rgba(0, 0, 0, 0.4);
 }
 
 

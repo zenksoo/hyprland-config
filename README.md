@@ -12,18 +12,9 @@ This repository contains a simple Hyprland desktop setup with:
 Install
 
     Clone this repo.
-    Copy or symlink the folders into your config locations:
-
-mkdir -p ~/.config
-ln -sfn "$PWD/hypr" ~/.config/hypr
-ln -sfn "$PWD/waybar" ~/.config/waybar
-ln -sfn "$PWD/swaync" ~/.config/swaync
-ln -sfn "$PWD/rofi" ~/.config/rofi
-ln -sfn "$PWD/nvim" ~/.config/nvim
-ln -sfn "$PWD/.zshrc" ~/.zshrc
-
-    Install the needed packages on your system:
-
-hyprland waybar swaync rofi hyprlock kitty dolphin
-
-    Log out and start a Hyprland session.
+    source ./source_me.sh file this bash script give you two helpfull function
+    `install_configs`: read the `./setup_config/names.txt` and `./setup_config/target_path.txt`
+that contain the current configuration folders an files each on in single line
+the function reading them as list and loop throw them and then create symlink
+    
+    `linktohere`: this functino accept path to config that you need to add them and it move the to this ropo and create symlik for it

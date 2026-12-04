@@ -1,0 +1,14 @@
+/home/zenkso/.config/hypr
+/home/zenkso/.config/waybar
+/home/zenkso/.config/wlogout
+/home/zenkso/.config/kitty
+/home/zenkso/.config/nvim
+/home/zenkso/.config/rofi
+/home/zenkso/.config/yazi
+/home/zenkso/.config/wallpapers
+/home/zenkso/.config/lsd
+/home/zenkso/.config/scripts
+/home/zenkso/.config/dolphinrc
+/home/zenkso/.config/kdeglobals
+/home/zenkso/.config/qt6rt
+/usr/local/share/fonts

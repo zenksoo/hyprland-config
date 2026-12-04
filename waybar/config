@@ -46,7 +46,5 @@
 
         "clock",
         "custom/sep",
-
-        "custom/exit"
-    ]
+"custom/exit" ]
 }

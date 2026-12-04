@@ -1,0 +1,14 @@
+hypr
+waybar
+wlogout
+kitty
+nvim
+rofi
+yazi
+wallpapers
+lsd
+scripts
+dolphinrc
+kdeglobals
+qt6rt
+fonts

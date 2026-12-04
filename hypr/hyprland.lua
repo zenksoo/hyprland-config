@@ -1,95 +1,102 @@
 -- general
 hl.config({
-    general = {
-        gaps_in = 0,
-        gaps_out = 0,
-        border_size = 1,
-        col = {
-            active_border = "0xff333333",
-            inactive_border = "0xff000000",
-        },
-    },
-    decoration = {
-        rounding = 0,
-        blur = {
-            enabled = false,
-            size = 1,
-            passes = 2,
-            ignore_opacity = true,
-        },
-        shadow = {
-            enabled = false,
-            range = 2,
-            render_power = 4,
-            color = "0x80000000",
-        },
-    },
-    input = {
-        kb_layout = "us",
-        follow_mouse = 1,
-        accel_profile = "flat",
-        sensitivity = 0.7,
-        touchpad = {
-            natural_scroll = true,
-        },
-    },
-    xwayland = {
-        force_zero_scaling = true,
-    },
-    misc = {
-        disable_hyprland_logo = true,
-        disable_splash_rendering = true,
-        focus_on_activate = true,
-    },
+	general = {
+		gaps_in = 0,
+		gaps_out = 0,
+		border_size = 1,
+		col = {
+			active_border = "0xff333333",
+			inactive_border = "0xff000000",
+		},
+	},
+	decoration = {
+		rounding = 0,
+		blur = {
+			enabled = false,
+			size = 1,
+			passes = 2,
+			ignore_opacity = true,
+		},
+		shadow = {
+			enabled = false,
+			range = 2,
+			render_power = 4,
+			color = "0x80000000",
+		},
+	},
+	input = {
+		kb_layout = "us",
+		follow_mouse = 1,
+		accel_profile = "flat",
+		sensitivity = 0.7,
+		touchpad = {
+			natural_scroll = true,
+		},
+	},
+	xwayland = {
+		force_zero_scaling = true,
+	},
+	misc = {
+		disable_hyprland_logo = true,
+		disable_splash_rendering = true,
+		focus_on_activate = true,
+	},
 })
 
 -- monitor
 hl.monitor({
-    output   = "eDP-1",
-    mode     = "1920x1080",
-    position = "0x0",
-    scale    = 1,
+	output = "eDP-1",
+	mode = "1920x1080",
+	position = "0x0",
+	scale = 1,
 })
-
 
 -- window rules
 hl.window_rule({
 	match = { class = "Spotify" },
-	opacity = "0.9",
+	opacity = "1 override 0.5 override",
 })
 
 hl.window_rule({
 	match = { class = "code" },
-	opacity = "0.9",
+	opacity = "0.8 override 0.6 override",
+})
+
+hl.window_rule({
+	match = { class = "org.kde.dolphin" },
+	opacity = "0.85 override 0.6 override",
+})
+
+hl.window_rule({
+	match = { class = "brave-browser" },
+	opacity = "1 override 0.7 override",
 })
 
 -- layer rules
 hl.layer_rule({
-    match = {
-        namespace = "rofi",
-    },
-    blur = fasle,
+	match = {
+		namespace = "rofi",
+	},
+	blur = fasle,
 })
 
 hl.layer_rule({
-    match = {
-        namespace = "waybar",
-    },
-    blur = false,
+	match = {
+		namespace = "waybar",
+	},
+	blur = false,
 })
 
 hl.layer_rule({
-    match = {
-        namespace = "logout_dialog",
-    },
-    blur = true,
-    blur_popups = true,
+	match = {
+		namespace = "logout_dialog",
+	},
+	blur = true,
+	blur_popups = true,
 })
-
 
 -- keybinds
 local mainMod = "SUPER"
-
 
 -- Actions
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
@@ -175,8 +182,8 @@ hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. 9, hl.dsp.window.move({ workspac
 hl.bind(mainMod .. " + " .. "SHIFT" .. " + " .. 0, hl.dsp.window.move({ workspace = 10 }))
 
 -- Move/resize windows
-hl.bind(mainMod .. " + " .. "mouse:272", hl.dsp.window.drag(), { mouse = true})
-hl.bind(mainMod .. " + " .. "mouse:273", hl.dsp.window.resize(), { mouse = true})
+hl.bind(mainMod .. " + " .. "mouse:272", hl.dsp.window.drag(), { mouse = true })
+hl.bind(mainMod .. " + " .. "mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 
@@ -213,160 +220,156 @@ hl.env("OZONE_PLATFORM", "wayland")
 -- drivers
 hl.env("LIBVA_DRIVER_NAME", "radeonsi")
 
-
 -- autostart
 hl.on("hyprland.start", function()
-    hl.exec_cmd("waybar")
-    hl.exec_cmd("hyprpaper")
-    hl.exec_cmd("hypridle")
-    hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
-    hl.exec_cmd("gsettings set org.gnome.desktop.interface gtk-theme \"Adwaita-dark\"")
-    hl.exec_cmd("gsettings set org.gnome.desktop.interface color-scheme \"prefer-dark\"")
+	hl.exec_cmd("waybar")
+	hl.exec_cmd("hyprpaper")
+	hl.exec_cmd("hypridle")
+	hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
+	hl.exec_cmd('gsettings set org.gnome.desktop.interface gtk-theme "Adwaita-dark"')
+	hl.exec_cmd('gsettings set org.gnome.desktop.interface color-scheme "prefer-dark"')
 end)
 
 -- animation
 hl.config({
-    animations = {
-        enabled = true,
-    },
+	animations = {
+		enabled = true,
+	},
 })
 
 -- curves
 hl.curve("xxx-in", {
-    type = "bezier",
-    points = {
-        { 0, 1 },
-        { 0, 1 },
-    },
+	type = "bezier",
+	points = {
+		{ 0, 1 },
+		{ 0, 1 },
+	},
 })
 
 hl.curve("xxx-out", {
-    type = "bezier",
-    points = {
-        { 0, 0 },
-        { 1, 0 },
-    },
+	type = "bezier",
+	points = {
+		{ 0, 0 },
+		{ 1, 0 },
+	},
 })
 
 hl.curve("xxx-fade-in", {
-    type = "bezier",
-    points = {
-        { 0, 0 },
-        { 0.5, 1 },
-    },
+	type = "bezier",
+	points = {
+		{ 0, 0 },
+		{ 0.5, 1 },
+	},
 })
 
 hl.curve("xxx-fade-out", {
-    type = "bezier",
-    points = {
-        { 0.15, 0 },
-        { 0, 1 },
-    },
+	type = "bezier",
+	points = {
+		{ 0.15, 0 },
+		{ 0, 1 },
+	},
 })
 
 hl.curve("xxx-workspace", {
-    type = "bezier",
-    points = {
-        { 1, 0 },
-        { 0, 1 },
-    },
+	type = "bezier",
+	points = {
+		{ 1, 0 },
+		{ 0, 1 },
+	},
 })
 
 -- window animations
 hl.animation({
-    leaf = "windows",
-    enabled = true,
-    speed = 6,
-    bezier = "xxx-in",
-    style = "popin 20%",
+	leaf = "windows",
+	enabled = true,
+	speed = 6,
+	bezier = "xxx-in",
+	style = "popin 20%",
 })
 
 hl.animation({
-    leaf = "windowsIn",
-    enabled = true,
-    speed = 4,
-    bezier = "xxx-in",
-    style = "popin 20%",
+	leaf = "windowsIn",
+	enabled = true,
+	speed = 4,
+	bezier = "xxx-in",
+	style = "popin 20%",
 })
 
 hl.animation({
-    leaf = "windowsOut",
-    enabled = true,
-    speed = 4,
-    bezier = "xxx-out",
-    style = "popin 20%",
+	leaf = "windowsOut",
+	enabled = true,
+	speed = 4,
+	bezier = "xxx-out",
+	style = "popin 20%",
 })
 
 -- border / fade animations
 hl.animation({
-    leaf = "border",
-    enabled = true,
-    speed = 10,
-    bezier = "default",
+	leaf = "border",
+	enabled = true,
+	speed = 10,
+	bezier = "default",
 })
 
 hl.animation({
-    leaf = "fade",
-    enabled = true,
-    speed = 4,
-    bezier = "xxx-in",
+	leaf = "fade",
+	enabled = true,
+	speed = 4,
+	bezier = "xxx-in",
 })
-
 
 -- layer animations
 hl.animation({
-    leaf = "layers",
-    enabled = true,
-    speed = 1,
-    bezier = "xxx-in",
-    style = "slide",
+	leaf = "layers",
+	enabled = true,
+	speed = 1,
+	bezier = "xxx-in",
+	style = "slide",
 })
 
 hl.animation({
-    leaf = "layersIn",
-    enabled = true,
-    speed = 3,
-    bezier = "xxx-in",
-    style = "popin 80%",
+	leaf = "layersIn",
+	enabled = true,
+	speed = 3,
+	bezier = "xxx-in",
+	style = "popin 80%",
 })
 
 hl.animation({
-    leaf = "layersOut",
-    enabled = true,
-    speed = 3,
-    bezier = "xxx-out",
-    style = "popin 80%",
+	leaf = "layersOut",
+	enabled = true,
+	speed = 3,
+	bezier = "xxx-out",
+	style = "popin 80%",
 })
 
 hl.animation({
-    leaf = "fadeLayersIn",
-    enabled = true,
-    speed = 2,
-    bezier = "xxx-fade-in",
+	leaf = "fadeLayersIn",
+	enabled = true,
+	speed = 2,
+	bezier = "xxx-fade-in",
 })
 
 hl.animation({
-    leaf = "fadeLayersOut",
-    enabled = true,
-    speed = 2,
-    bezier = "xxx-fade-out",
+	leaf = "fadeLayersOut",
+	enabled = true,
+	speed = 2,
+	bezier = "xxx-fade-out",
 })
 
 -- workspace animations
 hl.animation({
-    leaf = "workspaces",
-    enabled = true,
-    speed = 3,
-    bezier = "xxx-workspace",
-    style = "slide",
+	leaf = "workspaces",
+	enabled = true,
+	speed = 3,
+	bezier = "xxx-workspace",
+	style = "slide",
 })
 
 hl.animation({
-    leaf = "specialWorkspace",
-    enabled = true,
-    speed = 3,
-    bezier = "xxx-workspace",
-    style = "slidevert",
+	leaf = "specialWorkspace",
+	enabled = true,
+	speed = 3,
+	bezier = "xxx-workspace",
+	style = "slidevert",
 })
-
-
