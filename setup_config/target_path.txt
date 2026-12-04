@@ -10,5 +10,5 @@
 /home/zenkso/.config/scripts
 /home/zenkso/.config/dolphinrc
 /home/zenkso/.config/kdeglobals
-/home/zenkso/.config/qt6rt
+/home/zenkso/.config/qt6ct
 /usr/local/share/fonts

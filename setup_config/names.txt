@@ -10,5 +10,5 @@ lsd
 scripts
 dolphinrc
 kdeglobals
-qt6rt
+qt6ct
 fonts

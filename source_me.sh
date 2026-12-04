@@ -1,4 +1,14 @@
+install_deps () {
+  sudo pacman -S --needed \
+    hyprland hyprpaper hyprlock hypridle \
+    xdg-desktop-portal-hyprland xorg-xwayland \
+    pipewire pipewire-pulse wireplumber polkit-kde-agent \
+    waybar wlogout rofi kitty \
+    satty grim slurp wl-clipboard btop playerctl \
+    neovim lsd yazi dolphin qt6ct \
+    git nodejs ripgrep fd fzf tree-sitter
 
+}
 linktohere () {
   local target="${1%/}"
   local name="${target##*/}"
@@ -8,7 +18,7 @@ linktohere () {
   sudo ln -s "$PWD/$name" "$target"
 }
 
-install_configs () {
+ install_configs () {
   mapfile -t name < ./setup_config/names.txt
   mapfile -t target < ./setup_config/target_path.txt
 
