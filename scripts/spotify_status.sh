@@ -1,2 +1,2 @@
 #!/bin/bash
-playerctl -p spotify metadata --format '  {{ title }} - {{ artist }}'
+playerctl -p Listen metadata --format '  {{ title }} - {{ artist }}'

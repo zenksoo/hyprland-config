@@ -1,0 +1,21 @@
+#!/bin/sh
+p="playerctl -p $(playerctl -l | grep -i listen)"
+dir="$HOME/.cache/lockmusic"
+none="$dir/none.png"
+mkdir -p "$dir"
+[ -f "$none" ] || magick -size 250x250 xc:'#222222' "$none"
+
+case "$1" in
+  title)  $p metadata --format '{{ markup_escape(title) }}' 2>/dev/null ;;
+  artist) $p metadata --format '{{ markup_escape(artist) }}' 2>/dev/null ;;
+  cover)
+    url=$($p metadata mpris:artUrl 2>/dev/null)
+    [ -z "$url" ] && { echo "$none"; exit; }
+    img="$dir/$(printf %s "$url" | md5sum | cut -d' ' -f1).png"
+    if [ ! -f "$img" ]; then
+      curl -fsSL --max-time 5 "$url" -o "$img.tmp" && magick "$img.tmp[0]" -resize 250x250 "png:$img"
+      rm -f "$img.tmp"
+    fi
+    [ -f "$img" ] && echo "$img" || echo "$none"
+    ;;
+esac

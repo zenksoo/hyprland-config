@@ -62,10 +62,10 @@ hl.window_rule({
 	opacity = "0.8 override 0.6 override",
 })
 
-hl.window_rule({
-	match = { class = "org.kde.dolphin" },
-	opacity = "0.85 override 0.6 override",
-})
+-- hl.window_rule({
+-- 	match = { class = "org.kde.dolphin" },
+-- 	opacity = "0.85 override 0.6 override",
+-- })
 
 hl.window_rule({
 	match = { class = "brave-browser" },
@@ -126,13 +126,41 @@ hl.bind(mainMod .. " + SHIFT + TAB", hl.dsp.focus({ workspace = "e-1" }))
 hl.bind(mainMod .. " + r", hl.dsp.exec_cmd("killall waybar; waybar"))
 
 -- Play/Pause media (Super + Shift + P)
-hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd("playerctl --player=spotify play-pause"))
+hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd("playerctl -p Listen play-pause"))
 
 -- Next track (Super + Shift + N)
-hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd("playerctl --player=spotify next"))
+hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd("playerctl -p Listen next"))
 
 -- Previous track (Super + Shift + B)
-hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd("playerctl --player=spotify previous"))
+hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd("playerctl -p Listen previous"))
+
+-- next desktop wallpaper, then restart hyprpaper
+hl.bind(
+	mainMod .. " + ALT + W",
+	hl.dsp.exec_cmd("~/.config/scripts/get_next_wallpaper.sh && ~/.config/scripts/reload-hyprpaper.sh")
+)
+
+-- next lockscreen wallpaper
+hl.bind(mainMod .. " + ALT + SHIFT + W", hl.dsp.exec_cmd("~/.config/scripts/get_next_lockscreen_wallpaper.sh"))
+
+-- Screenshot full screen to clipboard and file
+-- grimblast --notify save output ~/Pictures/Screenshots/$(date +%Y%m%d_%H%M%S).png
+hl.bind(
+	mainMod .. " + SHIFT + S",
+	hl.dsp.exec_cmd("grimblast --notify save output ~/Pictures/Screenshots/screnshot-$(date +%Y%m%d_%H%M%S).png")
+)
+
+-- Screenshot selected area to clipboard and file
+hl.bind(
+	mainMod .. " + SHIFT + G",
+	hl.dsp.exec_cmd("grimblast --notify save area ~/Pictures/Screenshots/screnshot-$(date +%Y%m%d_%H%M%S).png")
+)
+
+-- # Screenshot active window to clipboard and file
+-- hl.bind(
+-- 	mainMod .. " + SHIFT + W",
+-- 	hl.dsp.exec_cmd("grimblast --notify save window ~/Pictures/Screenshots/screnshot-$(date +%Y%m%d_%H%M%S).png")
+-- )
 
 -- audio volume, brightness, wifi
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"))
@@ -222,6 +250,7 @@ hl.env("LIBVA_DRIVER_NAME", "radeonsi")
 
 -- autostart
 hl.on("hyprland.start", function()
+	hl.exec_cmd("hyprlock")
 	hl.exec_cmd("waybar")
 	hl.exec_cmd("hyprpaper")
 	hl.exec_cmd("hypridle")
