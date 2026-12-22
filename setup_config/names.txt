@@ -12,3 +12,4 @@ dolphinrc
 kdeglobals
 qt6ct
 fonts
+mako

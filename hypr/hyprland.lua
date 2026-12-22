@@ -28,7 +28,7 @@ hl.config({
 		kb_layout = "us",
 		follow_mouse = 1,
 		accel_profile = "flat",
-		sensitivity = 0.7,
+		sensitivity = 0.4,
 		touchpad = {
 			natural_scroll = true,
 		},
@@ -66,6 +66,12 @@ hl.window_rule({
 -- 	match = { class = "org.kde.dolphin" },
 -- 	opacity = "0.85 override 0.6 override",
 -- })
+
+hl.window_rule({
+	match = { title = "pacman" },
+	float = true,
+	center = true,
+})
 
 hl.window_rule({
 	match = { class = "brave-browser" },

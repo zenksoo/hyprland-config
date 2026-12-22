@@ -12,3 +12,4 @@
 /home/zenkso/.config/kdeglobals
 /home/zenkso/.config/qt6ct
 /usr/local/share/fonts
+/home/zenkso/.config/mako

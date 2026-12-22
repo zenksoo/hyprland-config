@@ -1,0 +1,36 @@
+# position and size
+anchor=top-right
+layer=overlay
+width=360
+margin=4
+padding=12,14
+
+# look
+# font=JetBrainsMono Nerd Font 11
+font=0xProto Nerd Font 13
+background-color=#1215228f
+text-color=#d5d8e3
+border-color=#3a3e4f
+border-size=1
+border-radius=2
+
+# icon
+icons=1
+icon-location=left
+max-icon-size=40
+icon-path=/usr/share/icons/
+
+# text
+markup=1
+format=<b>%s</b>\n%b
+
+# behavior and sound
+default-timeout=16000
+on-notify=exec pw-play /usr/share/sounds/freedesktop/stereo/message.oga
+
+[urgency=critical]
+border-color=#e06c75
+default-timeout=0
+
+
+on-button-left=exec $HOME/.config/mako/open-app.py
